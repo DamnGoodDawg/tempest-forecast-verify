@@ -1,36 +1,36 @@
 {
-  "generated_at": "2026-11-29T19:24:46Z",
-  "last_check": "2026-11-29T19:24:46Z",
-  "next_check": "2026-11-30T19:24:46Z",
+  "generated_at": "2026-12-01T00:08:43Z",
+  "last_check": "2026-12-01T00:08:43Z",
+  "next_check": "2026-12-02T00:08:43Z",
   "overall": "OK",
   "summary": "All variables within their normal range vs the verified anchors.",
-  "days_monitored": 182,
+  "days_monitored": 183,
   "active_watches": 0,
   "confirmed_faults": 0,
   "last_email": null,
   "location": "Statham, GA",
   "current_obs": {
-    "as_of": "2026-11-29T19:24:00Z",
+    "as_of": "2026-12-01T00:08:35Z",
     "stations": {
       "Tempest": {
-        "temp": 54.3,
-        "rh": 85,
-        "wind": 1.6,
-        "pressure": 1014.1,
-        "as_of": "2026-11-29T19:24:00Z"
-      },
-      "KAHN": {
-        "as_of": "2026-11-29T19:22:00Z",
-        "temp": 55.0,
+        "temp": 47.3,
         "rh": 80,
-        "wind": 4.6,
-        "pressure": 1013.6
+        "wind": 0.7,
+        "pressure": 1019.7,
+        "as_of": "2026-12-01T00:08:35Z"
       },
       "KWDR": {
-        "as_of": "2026-11-29T19:15:00Z",
-        "temp": 51.8,
-        "rh": 82,
-        "pressure": 1014.3
+        "as_of": "2026-11-30T23:55:00Z",
+        "temp": 46.4,
+        "rh": 76,
+        "pressure": 1020.1
+      },
+      "KAHN": {
+        "as_of": "2026-11-30T23:51:00Z",
+        "temp": 52.0,
+        "rh": 63,
+        "wind": 4.6,
+        "pressure": 1019.4
       }
     }
   },
@@ -89,22 +89,22 @@
       "unit": "\u00b0F",
       "state": "OK",
       "days_in_state": 0,
-      "current": 50.7,
+      "current": 49.3,
       "offsets_7d": {
-        "KWDR": 1.06,
-        "KAHN": -0.41,
-        "WATUGA": -5.86
+        "KWDR": 1.05,
+        "KAHN": -0.9,
+        "WATUGA": -5.7
       },
       "band": [
-        -8.98,
-        9.07
+        -8.79,
+        9.26
       ],
       "trend": [
         {
           "week": "2026-08-31",
-          "KWDR": 0.93,
-          "KAHN": -0.18,
-          "WATUGA": -3.38
+          "KWDR": 0.99,
+          "KAHN": -0.11,
+          "WATUGA": -3.86
         },
         {
           "week": "2026-09-07",
@@ -174,9 +174,9 @@
         },
         {
           "week": "2026-11-23",
-          "KWDR": 1.13,
-          "KAHN": -0.46,
-          "WATUGA": -6.99
+          "KWDR": 1.05,
+          "KAHN": -0.9,
+          "WATUGA": -5.7
         }
       ],
       "trend_only": false
@@ -187,15 +187,15 @@
       "unit": "pts",
       "state": "OK",
       "days_in_state": 0,
-      "current": 82.5,
+      "current": 82.1,
       "offsets_7d": {
-        "KWDR": 2.67,
-        "KAHN": 4.02,
-        "WATUGA": 11.67
+        "KWDR": 2.88,
+        "KAHN": 4.58,
+        "WATUGA": 6.18
       },
       "band": [
-        -7.71,
-        17.28
+        -9.08,
+        17.63
       ],
       "trend": [],
       "trend_only": false
@@ -206,10 +206,10 @@
       "unit": "mph",
       "state": "OK",
       "days_in_state": 0,
-      "current": 2.6,
+      "current": 2.7,
       "offsets_7d": {
-        "KAHN": -4.25,
-        "WATUGA": -4.98
+        "KAHN": -4.19,
+        "WATUGA": -5.34
       },
       "band": [
         -7.71,
@@ -226,8 +226,8 @@
       "days_in_state": 0,
       "current": 1014.4,
       "offsets_7d": {
-        "KWDR": -2.42,
-        "KAHN": -1.25
+        "KWDR": -2.31,
+        "KAHN": -1.08
       },
       "band": [
         -3.65,
@@ -250,25 +250,25 @@
     }
   ],
   "high_check": {
-    "n_days": 166,
+    "n_days": 167,
     "anchors": {
       "KAHN": {
-        "n": 166,
+        "n": 167,
         "all": 0.86,
         "n_calm_sunny": 46,
         "n_windy": 57,
         "calm_sunny": 1.36,
-        "windy": 0.17,
-        "split_delta": 1.19
+        "windy": 0.21,
+        "split_delta": 1.15
       },
       "KWDR": {
-        "n": 158,
-        "all": 3.2,
+        "n": 159,
+        "all": 3.18,
         "n_calm_sunny": 45,
         "n_windy": 53,
         "calm_sunny": 3.83,
-        "windy": 2.44,
-        "split_delta": 1.39
+        "windy": 2.39,
+        "split_delta": 1.44
       }
     },
     "split_delta": 1.29,
