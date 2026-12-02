@@ -1,36 +1,36 @@
 {
-  "generated_at": "2026-12-01T00:08:43Z",
-  "last_check": "2026-12-01T00:08:43Z",
-  "next_check": "2026-12-02T00:08:43Z",
+  "generated_at": "2026-12-02T09:07:26Z",
+  "last_check": "2026-12-02T09:07:26Z",
+  "next_check": "2026-12-03T09:07:26Z",
   "overall": "OK",
   "summary": "All variables within their normal range vs the verified anchors.",
-  "days_monitored": 183,
+  "days_monitored": 185,
   "active_watches": 0,
   "confirmed_faults": 0,
   "last_email": null,
   "location": "Statham, GA",
   "current_obs": {
-    "as_of": "2026-12-01T00:08:35Z",
+    "as_of": "2026-12-02T09:07:07Z",
     "stations": {
       "Tempest": {
-        "temp": 47.3,
-        "rh": 80,
+        "temp": 35.6,
+        "rh": 100,
         "wind": 0.7,
-        "pressure": 1019.7,
-        "as_of": "2026-12-01T00:08:35Z"
+        "pressure": 1023.8,
+        "as_of": "2026-12-02T09:07:07Z"
       },
       "KWDR": {
-        "as_of": "2026-11-30T23:55:00Z",
-        "temp": 46.4,
-        "rh": 76,
-        "pressure": 1020.1
+        "as_of": "2026-12-02T08:55:00Z",
+        "temp": 35.6,
+        "rh": 93,
+        "pressure": 1024.5
       },
       "KAHN": {
-        "as_of": "2026-11-30T23:51:00Z",
-        "temp": 52.0,
-        "rh": 63,
-        "wind": 4.6,
-        "pressure": 1019.4
+        "as_of": "2026-12-02T08:51:00Z",
+        "temp": 35.1,
+        "rh": 96,
+        "wind": 0.0,
+        "pressure": 1023.8
       }
     }
   },
@@ -89,28 +89,22 @@
       "unit": "\u00b0F",
       "state": "OK",
       "days_in_state": 0,
-      "current": 49.3,
+      "current": 47.1,
       "offsets_7d": {
-        "KWDR": 1.05,
-        "KAHN": -0.9,
-        "WATUGA": -5.7
+        "KWDR": 1.16,
+        "KAHN": -1.21,
+        "WATUGA": -7.15
       },
       "band": [
-        -8.79,
-        9.26
+        -8.35,
+        9.7
       ],
       "trend": [
         {
-          "week": "2026-08-31",
-          "KWDR": 0.99,
-          "KAHN": -0.11,
-          "WATUGA": -3.86
-        },
-        {
           "week": "2026-09-07",
-          "KWDR": 0.48,
-          "KAHN": -0.43,
-          "WATUGA": -4.04
+          "KWDR": 0.43,
+          "KAHN": -0.4,
+          "WATUGA": -3.16
         },
         {
           "week": "2026-09-14",
@@ -177,6 +171,12 @@
           "KWDR": 1.05,
           "KAHN": -0.9,
           "WATUGA": -5.7
+        },
+        {
+          "week": "2026-11-30",
+          "KWDR": 2.3,
+          "KAHN": -0.62,
+          "WATUGA": -0.07
         }
       ],
       "trend_only": false
@@ -187,15 +187,15 @@
       "unit": "pts",
       "state": "OK",
       "days_in_state": 0,
-      "current": 82.1,
+      "current": 81.0,
       "offsets_7d": {
-        "KWDR": 2.88,
-        "KAHN": 4.58,
-        "WATUGA": 6.18
+        "KWDR": 2.52,
+        "KAHN": 6.62,
+        "WATUGA": 5.18
       },
       "band": [
-        -9.08,
-        17.63
+        -10.63,
+        18.22
       ],
       "trend": [],
       "trend_only": false
@@ -206,14 +206,14 @@
       "unit": "mph",
       "state": "OK",
       "days_in_state": 0,
-      "current": 2.7,
+      "current": 2.6,
       "offsets_7d": {
-        "KAHN": -4.19,
-        "WATUGA": -5.34
+        "KAHN": -4.31,
+        "WATUGA": -4.74
       },
       "band": [
-        -7.71,
-        -0.18
+        -8.17,
+        -0.42
       ],
       "trend": [],
       "trend_only": true
@@ -224,10 +224,10 @@
       "unit": "mb",
       "state": "OK",
       "days_in_state": 0,
-      "current": 1014.4,
+      "current": 1015.5,
       "offsets_7d": {
-        "KWDR": -2.31,
-        "KAHN": -1.08
+        "KWDR": -2.09,
+        "KAHN": -0.89
       },
       "band": [
         -3.65,
@@ -250,28 +250,28 @@
     }
   ],
   "high_check": {
-    "n_days": 167,
+    "n_days": 168,
     "anchors": {
       "KAHN": {
-        "n": 167,
-        "all": 0.86,
+        "n": 168,
+        "all": 0.88,
         "n_calm_sunny": 46,
-        "n_windy": 57,
+        "n_windy": 58,
         "calm_sunny": 1.36,
-        "windy": 0.21,
-        "split_delta": 1.15
+        "windy": 0.18,
+        "split_delta": 1.18
       },
       "KWDR": {
-        "n": 159,
-        "all": 3.18,
+        "n": 160,
+        "all": 3.19,
         "n_calm_sunny": 45,
-        "n_windy": 53,
+        "n_windy": 54,
         "calm_sunny": 3.83,
-        "windy": 2.39,
-        "split_delta": 1.44
+        "windy": 2.4,
+        "split_delta": 1.43
       }
     },
-    "split_delta": 1.29,
+    "split_delta": 1.3,
     "suspect": true,
     "note": "Calm-sunny highs read +1.3\u00b0F further above the aspirated airport highs than windy days do \u2014 a pattern consistent with radiation-shield over-read on hot, still afternoons. Annotate-only: no days are excluded, no scores are changed.",
     "thresholds": {

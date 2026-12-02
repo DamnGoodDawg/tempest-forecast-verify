@@ -1033,5 +1033,14 @@
     "best_mae": 2.26,
     "dm_p": 0.0016,
     "status": "TEMPEST BEHIND"
+  },
+  {
+    "date": "2026-12-02",
+    "window_n": 89,
+    "tempest_mae": 2.58,
+    "best_public": "NWS",
+    "best_mae": 2.27,
+    "dm_p": 0.0025,
+    "status": "TEMPEST BEHIND"
   }
 ]
