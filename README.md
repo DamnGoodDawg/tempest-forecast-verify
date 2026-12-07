@@ -50,11 +50,14 @@ light and dark themes follow automatically. Do not remove it or hard-code the da
   (the guarantee's "no later than 8 months after the date of purchase" —
   [`docs/guarantee-terms-2026-08-08.md`](docs/guarantee-terms-2026-08-08.md)). Days left count
   against **today's Eastern date on the viewer's clock**, so the countdown stays true even if
-  the daily job stalls. No deadline in the feed → no line.
+  the daily job stalls. No deadline in the feed, an impossible date, or the built-in sample data
+  (feed failed to load) → no line.
 - **Wording by state** (logic in `claim_deadline.js`, shared by the page and its test):
   deadline passed → *"Claim window closed Jan 25, 2027"* (whatever the verdict);
   TEMPEST AHEAD → *"Nothing to claim while Tempest leads · window closes Jan 25 · N days left"*;
-  TOO EARLY → *"Too early to claim yet · window closes …"*;
+  TOO EARLY before the 5-month mark → *"Too early to claim yet · window closes …"*; TOO EARLY or an
+  unknown verdict once claims are open → *"No verdict yet · claim window closes …"* (the terms set
+  no minimum sample, so a data gap must never read as "you can't claim");
   TIED / TEMPEST BEHIND before the 5-month mark → *"Claims open Oct 31 … · file by Jan 25"*;
   TIED / TEMPEST BEHIND after it → *"Claim by Jan 25 · N days left"* (last day: *"last day to file"*).
 - **Test:** `node tests/claim_deadline.test.mjs`.

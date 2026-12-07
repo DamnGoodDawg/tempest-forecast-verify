@@ -1354,9 +1354,13 @@ function renderVerdict(d) {
   // today's Eastern date) so the verdict always says how long is left to act. Logic + wording
   // live in claim_deadline.js (tested by tests/claim_deadline.test.mjs); no line if absent.
   let claimNote = "";
-  if (typeof ClaimDeadline !== "undefined") {
-    const c = ClaimDeadline.line(d, ClaimDeadline.todayET());
-    if (c) claimNote = `<p class="win-note" id="claim-line" data-state="${c.state}">${c.html}</p>`;
+  // Never on the built-in sample data (a live countdown from made-up numbers would mislead),
+  // and never allowed to take the rest of the page down with it.
+  if (typeof ClaimDeadline !== "undefined" && !d.__sample) {
+    try {
+      const c = ClaimDeadline.line(d, ClaimDeadline.todayET());
+      if (c) claimNote = `<p class="win-note" id="claim-line" data-state="${c.state}">${c.html}</p>`;
+    } catch (e) { claimNote = ""; }
   }
   el.innerHTML = `
     <div class="top">
@@ -2060,7 +2064,7 @@ function loadFallback() {
     if (res.ok) health = await res.json();
   } catch (e) { /* file:// or sandbox — use fallback */ }
   const usingFallback = !data;
-  if (usingFallback) data = loadFallback();
+  if (usingFallback) { data = loadFallback(); if (data) data.__sample = true; }
   const healthFallback = !health;
   if (healthFallback) health = loadHealthFallback();
   const banner = document.getElementById("sampleBanner");

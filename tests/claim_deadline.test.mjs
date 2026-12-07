@@ -39,8 +39,19 @@ for (const s of ["TEMPEST BEHIND", "TIED", "TEMPEST AHEAD", "TOO EARLY"]) {
 assert.equal(CD.line(feed("TEMPEST BEHIND"), "2026-10-30").state, "not_open");
 assert.match(CD.line(feed("TEMPEST BEHIND"), "2026-10-30").html, /^Claims open <b>Oct 31<\/b>.*file by <b>Jan 25<\/b>$/);
 assert.equal(CD.line(feed("TEMPEST BEHIND"), "2026-10-31").state, "claimable", "5-month day opens claims");
-assert.equal(CD.line(feed("TOO EARLY"), "2026-12-07").state, "too_early");
-assert.equal(CD.line(feed("something new"), "2026-12-07").state, "too_early", "unknown status never says claimable");
+assert.equal(CD.line(feed("TOO EARLY"), "2026-10-30").state, "too_early", "before the 5-month mark");
+assert.equal(CD.line(feed("TOO EARLY"), "2026-12-07").state, "no_verdict", "claims open: a data gap must not say 'too early'");
+assert.match(CD.line(feed("TOO EARLY"), "2026-12-07").html, /^No verdict yet · claim window closes <b>Jan 25<\/b>/);
+assert.equal(CD.line(feed("something new"), "2026-12-07").state, "no_verdict", "unknown status never says claimable");
+assert.equal(CD.line(feed(" tied "), "2026-12-07").state, "claimable", "stray whitespace/case");
+assert.equal(CD.line(feed("NOT AHEAD"), "2026-12-07").state, "no_verdict", "loose match never says nothing-to-claim");
+assert.equal(CD.line(feed("TIED", { ...M, claim_deadline: "2027-13-45" }), "2026-12-07"), null, "impossible date → no line");
+assert.equal(CD.line(feed("TIED", { ...M, claim_deadline: "2027-02-30" }), "2026-12-07"), null, "rolled-over date → no line");
+// page wiring: the script tag, the slot in the card, and the sample-data guard
+const page = readFileSync(new URL("../dashboard.html", import.meta.url), "utf8");
+assert.ok(page.includes('<script src="./claim_deadline.js"></script>'), "page loads claim_deadline.js");
+assert.ok(page.includes("${claimNote}"), "verdict card renders the line");
+assert.ok(page.includes("!d.__sample"), "no countdown on built-in sample data");
 assert.equal(CD.line({ verdict: { status: "TIED" } }, "2026-12-07"), null, "no milestones → no line");
 assert.equal(CD.line(feed("TIED", { ...M, claim_deadline: "soon" }), "2026-12-07"), null, "malformed date → no line");
 assert.equal(CD.line(feed("TIED"), undefined), null);

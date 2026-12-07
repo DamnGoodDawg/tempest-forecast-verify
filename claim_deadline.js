@@ -12,7 +12,8 @@
    later than the claim deadline. States, checked in this order:
      passed     today (Eastern) is after the deadline         → "Claim window closed …"
      nothing    verdict TEMPEST AHEAD                         → "Nothing to claim while Tempest leads …"
-     too_early  verdict TOO EARLY / unknown                   → "Too early to claim yet …"
+     too_early  verdict TOO EARLY / unknown, before 5 months  → "Too early to claim yet …"
+     no_verdict verdict TOO EARLY / unknown, claims open      → "No verdict yet · claim window closes …"
      not_open   TIED/BEHIND but before the 5-month mark       → "Claims open … · file by …"
      claimable  TIED/BEHIND, 5-month mark reached, in time    → "Claim by … · N days left"
    No claim_deadline in the feed → null (the line simply doesn't render). */
@@ -21,7 +22,13 @@
   root.ClaimDeadline = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
-  const ISO = /^\d{4}-\d{2}-\d{2}$/;
+  const ISO_RE = /^\d{4}-\d{2}-\d{2}$/;
+  // A real calendar date in YYYY-MM-DD (rejects 2027-13-45 and 2027-02-30, which Date would roll over).
+  const ISO = { test(s) {
+    if (!ISO_RE.test(s)) return false;
+    const t = new Date(s + "T00:00:00Z");
+    return !isNaN(t) && t.toISOString().slice(0, 10) === s;
+  } };
   const dayNum = (iso) => Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8, 10)) / 86400000;
   const fmt = (iso, withYear) => new Date(iso + "T00:00:00Z").toLocaleDateString("en-US",
     withYear ? { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }
@@ -36,9 +43,9 @@
   }
 
   function verdictKind(status) {
-    const s = String(status || "").toUpperCase().replace(/_/g, " ");
-    if (s.includes("AHEAD")) return "ahead";
-    if (s.includes("BEHIND") || s === "TIED") return "claimable";
+    const s = String(status || "").trim().toUpperCase().replace(/_/g, " ");
+    if (s === "TEMPEST AHEAD" || s === "AHEAD") return "ahead";
+    if (s === "TEMPEST BEHIND" || s === "BEHIND" || s === "TIED") return "claimable";
     return "too_early";
   }
 
@@ -61,12 +68,18 @@
       return { state: "nothing", days_left: daysLeft,
                html: `Nothing to claim while Tempest leads · window closes <b>${by}</b> · ${left(daysLeft)}` };
     }
-    if (kind === "too_early") {
-      return { state: "too_early", days_left: daysLeft,
-               html: `Too early to claim yet · window closes <b>${by}</b> · ${left(daysLeft)}` };
-    }
     const opens = m.five_month;
-    if (opens && ISO.test(opens) && dayNum(today) < dayNum(opens)) {
+    const notOpen = !!(opens && ISO.test(opens) && dayNum(today) < dayNum(opens));
+    if (kind === "too_early") {
+      // Once claims are open the terms set no minimum sample, so a missing verdict (a data gap)
+      // must not read as "you can't claim" — say only that there is no verdict, and the date.
+      return notOpen
+        ? { state: "too_early", days_left: daysLeft,
+            html: `Too early to claim yet · window closes <b>${by}</b> · ${left(daysLeft)}` }
+        : { state: "no_verdict", days_left: daysLeft,
+            html: `No verdict yet · claim window closes <b>${by}</b> · ${left(daysLeft)}` };
+    }
+    if (notOpen) {
       return { state: "not_open", days_left: daysLeft,
                html: `Claims open <b>${fmt(opens, false)}</b> (after 5 months of reporting) · file by <b>${by}</b>` };
     }
