@@ -1248,6 +1248,7 @@ table.brier-tbl { width: 100%; border-collapse: collapse; }
 </script>
 
 <script src="./dawg_crypto.js"></script>
+<script src="./claim_deadline.js"></script>
 <script>
 "use strict";
 /* ============================================================================
@@ -1349,6 +1350,14 @@ function renderVerdict(d) {
       ? `<p class="win-note">Judged over the <b>rolling 90-day window</b> — which currently spans all <b class="num">${w90.n_days}</b> scored days, so it's identical to all-time until the earliest days age out (~${esc(fmtMD(w90.diverges_after))}).</p>`
       : `<p class="win-note">Judged over the <b>rolling 90-day window</b> (${esc(fmtMD(w90.start))} – ${esc(fmtMD(w90.end))} · <span class="num">n=${w90.n_days}</span>) — the guarantee's own claim window. All-time is context below.</p>`;
   }
+  // 2026-12-07: one line with the claim deadline (milestones.claim_deadline, counted against
+  // today's Eastern date) so the verdict always says how long is left to act. Logic + wording
+  // live in claim_deadline.js (tested by tests/claim_deadline.test.mjs); no line if absent.
+  let claimNote = "";
+  if (typeof ClaimDeadline !== "undefined") {
+    const c = ClaimDeadline.line(d, ClaimDeadline.todayET());
+    if (c) claimNote = `<p class="win-note" id="claim-line" data-state="${c.state}">${c.html}</p>`;
+  }
   el.innerHTML = `
     <div class="top">
       <span class="chip chip--${st.cls}"><span class="dot"></span>${st.label}</span>
@@ -1356,6 +1365,7 @@ function renderVerdict(d) {
     </div>
     <p class="headline" id="verdict-h">${formatHeadline(v.headline)}</p>
     <div class="stats">${stats.join("")}</div>
+    ${claimNote}
     ${winNote}
     ${explain(`
       <p><b>The bottom line.</b> This whole experiment asks one thing: is your Tempest's forecast actually more accurate than the big public forecasts — <b>NWS, NBM, ECMWF, GFS</b> — for Statham? Each is graded against what your station actually measured.</p>

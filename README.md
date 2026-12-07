@@ -39,6 +39,34 @@ Mac publishes Dawg's 05:35 ET call) and:
 
 Until enough days accrue, the verdict reads **TOO EARLY** — by design.
 
+## Claim deadline line (verdict card, 2026-12-07)
+
+The verdict card carries **one extra line** under its stats saying how long is left to act —
+e.g. *"Claim by Jan 25 · 49 days left"*. Owner's rule for this card: *enhance, don't take
+away; keep the look* — it reuses the card's existing `win-note` text style (no new CSS), so
+light and dark themes follow automatically. Do not remove it or hard-code the date.
+
+- **Date:** `scores.json → milestones.claim_deadline`, published by `extract.py`'s `MILESTONES`
+  (the guarantee's "no later than 8 months after the date of purchase" —
+  [`docs/guarantee-terms-2026-08-08.md`](docs/guarantee-terms-2026-08-08.md)). Days left count
+  against **today's Eastern date on the viewer's clock**, so the countdown stays true even if
+  the daily job stalls. No deadline in the feed → no line.
+- **Wording by state** (logic in `claim_deadline.js`, shared by the page and its test):
+  deadline passed → *"Claim window closed Jan 25, 2027"* (whatever the verdict);
+  TEMPEST AHEAD → *"Nothing to claim while Tempest leads · window closes Jan 25 · N days left"*;
+  TOO EARLY → *"Too early to claim yet · window closes …"*;
+  TIED / TEMPEST BEHIND before the 5-month mark → *"Claims open Oct 31 … · file by Jan 25"*;
+  TIED / TEMPEST BEHIND after it → *"Claim by Jan 25 · N days left"* (last day: *"last day to file"*).
+- **Test:** `node tests/claim_deadline.test.mjs`.
+
+## Tests
+
+```sh
+python3 -m unittest test_extract test_health test_watchdog   # parsers, scoring, health, watchdog
+node tests/dawg_crypto.test.mjs                               # Dawg journal decrypt interop
+node tests/claim_deadline.test.mjs                            # verdict card's claim-deadline line
+```
+
 ## House rows: Dawg & Blend
 
 Since 2026-09-13 the standings carry two extra rows, tagged **HOUSE** on the dashboard and
@@ -75,7 +103,8 @@ Full contract, fairness argument and the guard's rationale: **[`docs/dawg-source
 | `health.py` | Station-health monitor: Tempest vs 3 anchors → offsets, bands, flag states → `health.json` + `anchors.csv`. |
 | `backfill_anchors.py` | One-time METAR-anchor baseline backfill (AWC history) → `anchors_backfill.json`, so flags arm fast. |
 | `notify.py` | Sends the one-per-flag station-health warning email (Gmail SMTP). |
-| `dashboard.html` | Self-contained static page that reads `scores.json` + `health.json`. Two tabs. No frameworks, no external calls. |
+| `dashboard.html` | Self-contained static page that reads `scores.json` + `health.json`. Two tabs. No frameworks, no external calls. Hand-written (no generator). |
+| `claim_deadline.js` | The verdict card's "Claim by …" line: state + wording from `milestones.claim_deadline` and the verdict. Tested by `tests/claim_deadline.test.mjs`. |
 | `.github/workflows/capture.yml` | The daily cron that ties it together. |
 
 ## Configuration
