@@ -87,11 +87,12 @@ class TestRules(GateTest):
         self.assertFalse(ok)
         self.assertIn("already captured", why)
 
-    def test_morning_start_ignores_the_clock(self):
-        # Pressed early (e.g. someone runs the Mac script by hand at 5 AM): still captures if
-        # missing. Only GitHub's timer has the 6:00 AM floor.
+    def test_morning_start_waits_for_six_too(self):
+        # The Mac's start firing early (clock change, a test at 5 AM) waits like the timer does.
+        # Only a plain hand start ignores the clock.
         early = dt.datetime(2026, 12, 8, 5, 0, tzinfo=ET)
-        self.assertTrue(self.gate("workflow_dispatch", "true", early)[0])
+        self.assertFalse(self.gate("workflow_dispatch", "true", early)[0])
+        self.assertTrue(self.gate("workflow_dispatch", "", early)[0])
 
     def test_only_if_missing_parsing(self):
         write_snapshot(self.data, "2026-12-08")
@@ -165,8 +166,9 @@ class TestEasternDate(GateTest):
         ok, why = self.gate("schedule", "", now)
         self.assertFalse(ok)
         self.assertIn("2026-12-08", why)
-        # The Mac's start at the same instant captures the new day.
-        self.assertTrue(self.gate("workflow_dispatch", "true", now)[0])
+        # The Mac's start at the same instant waits too; a plain hand start captures the new day.
+        self.assertFalse(self.gate("workflow_dispatch", "true", now)[0])
+        self.assertTrue(self.gate("workflow_dispatch", "", now)[0])
 
     def test_summer_midnight(self):
         before = dt.datetime(2026, 7, 16, 3, 59, tzinfo=UTC)   # 11:59 PM EDT Jul 15
@@ -340,6 +342,38 @@ class TestStartScript(unittest.TestCase):
         self.assertNotEqual(r.returncode, 0)
         self.assertFalse(os.path.exists(os.path.join(self.tmp, "calls")))
 
+
+
+class LateFixes(unittest.TestCase):
+    """Review follow-ups: the Mac's start has the 6:00 AM floor too; the marker needs a real forecast."""
+
+    def test_morning_start_before_six_skips(self):
+        now = sc.eastern(sc.dt.datetime.fromisoformat("2026-12-08T05:59:00-05:00"))
+        go, why = sc.decide("workflow_dispatch", "true", now, False)
+        self.assertFalse(go)
+        self.assertIn("before 6:00 AM", why)
+
+    def test_morning_start_at_six_captures(self):
+        now = sc.eastern(sc.dt.datetime.fromisoformat("2026-12-08T06:00:00-05:00"))
+        self.assertTrue(sc.decide("workflow_dispatch", "true", now, False)[0])
+
+    def test_hand_start_before_six_still_captures(self):
+        now = sc.eastern(sc.dt.datetime.fromisoformat("2026-12-08T03:00:00-05:00"))
+        self.assertTrue(sc.decide("workflow_dispatch", "", now, True)[0])
+
+    def test_snapshot_without_forecast_is_not_captured(self):
+        import tempfile, os, json
+        with tempfile.TemporaryDirectory() as d:
+            os.makedirs(os.path.join(d, "2026-12-08"))
+            for body in ({"data": {"status": {"status_code": 401}}},
+                         {"data": {"forecast": {"daily": []}}},
+                         {"data": "error"}, {"data": {"forecast": None}}):
+                with open(os.path.join(d, "2026-12-08", "tempest.json"), "w") as f:
+                    json.dump(body, f)
+                self.assertFalse(sc.is_captured(d, "2026-12-08"), body)
+            with open(os.path.join(d, "2026-12-08", "tempest.json"), "w") as f:
+                json.dump({"data": {"forecast": {"daily": [{"day_num": 8}]}}}, f)
+            self.assertTrue(sc.is_captured(d, "2026-12-08"))
 
 if __name__ == "__main__":
     unittest.main()

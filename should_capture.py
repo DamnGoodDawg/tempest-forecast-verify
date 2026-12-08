@@ -10,7 +10,8 @@ with an afternoon one (or, past midnight, skip a day entirely).
 
 Rules (decide()):
   - workflow_dispatch, only_if_missing false -> capture (a person pressed Run; unchanged).
-  - workflow_dispatch, only_if_missing true  -> capture unless today is already captured.
+  - workflow_dispatch, only_if_missing true  -> capture unless today is already captured,
+    or it is before 6:00 AM Eastern (same floor as the backup timer).
   - schedule -> capture only if today is not yet captured AND it is 6:00 AM Eastern or later.
     A delayed run landing between midnight and 6:00 AM does nothing: that forecast is too
     early (the house forecast it also collects is published at 5:35 AM) and the Mac's own
@@ -19,7 +20,7 @@ Rules (decide()):
     The gate fails open: losing a day is worse than a late overwrite.
 
 "Captured" means data/<today, Eastern>/tempest.json exists and is a readable JSON object with
-a non-empty "data" field. That file is the irreplaceable Tempest snapshot (capture.py writes
+a non-empty forecast inside (data.forecast.daily). That file is the irreplaceable Tempest snapshot (capture.py writes
 it only after the better_forecast fetch succeeds); a folder holding only the other sources
 from a failed run does not count.
 
@@ -65,7 +66,10 @@ def is_captured(data_dir, day):
             obj = json.load(f)
     except (OSError, ValueError):
         return False
-    return isinstance(obj, dict) and bool(obj.get("data"))
+    try:
+        return bool(obj["data"]["forecast"]["daily"])   # a real forecast, not an error body
+    except (KeyError, TypeError):
+        return False
 
 
 def decide(event, only_if_missing, now_et, captured):
@@ -78,6 +82,9 @@ def decide(event, only_if_missing, now_et, captured):
         if captured:
             return False, (f"Skipping: the morning start found {day} already captured; "
                            f"nothing to do ({clock}).")
+        if now_et.time() < EARLIEST_SCHEDULED:   # a start that fires early (clock change, a test)
+            return False, (f"Skipping: the morning start ran at {clock}, before 6:00 AM; "
+                           f"too early for the day's forecast.")
         return True, f"Capturing: morning start, {day} not captured yet ({clock})."
     if event == "schedule":
         if captured:
