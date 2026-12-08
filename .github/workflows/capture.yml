@@ -19,13 +19,17 @@ on:
         default: false
 concurrency:
   group: capture            # never let two capture runs race the same data/ + scores.json push;
-                            # also what makes a second run's checkout see the first run's commit
+                            # with the checkout `ref` below, a run that waited sees the first run's commit
 jobs:
   capture:
     runs-on: ubuntu-latest
     permissions: { contents: write }
     steps:
+      # Check out the branch's LATEST commit, not the commit that was newest when this run was queued
+      # (checkout's default). A run that waited behind another one in the `capture` group must see
+      # what that run just committed, or the gate below would think today is still uncaptured.
       - uses: actions/checkout@v5
+        with: { ref: "${{ github.ref }}" }
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
 
