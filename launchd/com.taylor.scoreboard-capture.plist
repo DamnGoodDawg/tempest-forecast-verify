@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.taylor.scoreboard-capture</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>/Users/taylorboone/Projects/tempest-forecast-verify/tools/start-capture.sh</string>
+  </array>
+  <key>WorkingDirectory</key><string>/Users/taylorboone/Projects/tempest-forecast-verify</string>
+  <key>RunAtLoad</key><false/>
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Hour</key><integer>6</integer>
+    <key>Minute</key><integer>23</integer>
+  </dict>
+  <key>StandardOutPath</key><string>/Users/taylorboone/Library/Logs/scoreboard-capture.log</string>
+  <key>StandardErrorPath</key><string>/Users/taylorboone/Library/Logs/scoreboard-capture.log</string>
+</dict>
+</plist>

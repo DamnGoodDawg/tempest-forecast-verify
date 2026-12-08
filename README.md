@@ -11,9 +11,8 @@ honest, timestamped, tamper-evident record of forecast accuracy and let the numb
 
 ## How it works
 
-A GitHub Actions job runs once a day (cron `23 11 * * *`, i.e. 11:23 UTC ≈ 07:23 EDT / 06:23
-EST — off the congested top-of-hour, where runs had been drifting 1–4 h late, and after the
-Mac publishes Dawg's 05:35 ET call) and:
+A GitHub Actions job runs once a day — started by the Mac at 6:23 AM, with GitHub's own timer
+as the backup (see [Who starts the daily capture](#who-starts-the-daily-capture)) — and:
 
 1. **Captures** (`capture.py`) each provider's forecast into `data/YYYY-MM-DD/`:
    - `tempest.json` — Tempest `better_forecast` (the subject under test). Irreplaceable: it has no public archive.
@@ -38,6 +37,43 @@ Mac publishes Dawg's 05:35 ET call) and:
 > on the local UDP broadcast — see the separate `tempest-local` listener.
 
 Until enough days accrue, the verdict reads **TOO EARLY** — by design.
+
+## Who starts the daily capture
+
+- **The Mac, at 6:23 AM local, every day.** A LaunchAgent
+  (`launchd/com.taylor.scoreboard-capture.plist`) runs `tools/start-capture.sh`, which presses
+  "Run workflow" on the capture job with **only if missing** ticked
+  (`gh workflow run capture.yml --ref main -f only_if_missing=true`). It tries 3 times, a minute
+  apart, in case the network is not up yet.
+- **GitHub's own timer is the backup** (cron `23 11 * * *` = 06:23 EST / 07:23 EDT). Since
+  November 2026 GitHub has been starting it 6–13 hours late most days, and on 2026-12-01 the
+  delay slid past midnight Eastern and the day was never captured — hence the Mac.
+- **The gate** (`should_capture.py`, first step of the job) decides whether a run captures at
+  all, and prints one plain-English reason in the run's log and summary:
+  - pressed by hand (only-if-missing left off) → always captures, exactly as before;
+  - the Mac's morning start → captures unless today is already captured;
+  - GitHub's timer → captures only if today is not captured yet *and* it is 6:00 AM Eastern or
+    later (a late run that lands between midnight and 6:00 AM does nothing; the Mac's start
+    follows at 6:23);
+  - anything unexpected or any error → captures. Losing a day is worse than a late overwrite.
+
+  "Already captured" means today's `data/<date>/tempest.json` (the irreplaceable Tempest
+  snapshot) is there and readable; a folder left by a failed run without it does not count.
+  A run the gate stops ends green having done nothing else (no capture, scoring, email or
+  commit). The job's `concurrency: capture` group queues runs one after another, so a second
+  run always sees the first one's commit.
+
+**Install the timer on a rebuilt Mac** (needs `gh auth login` done once, with the `workflow`
+permission; `gh` is expected at `/usr/local/bin/gh`, or anywhere on the PATH):
+
+```sh
+cp launchd/com.taylor.scoreboard-capture.plist ~/Library/LaunchAgents/
+launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.taylor.scoreboard-capture.plist
+tools/start-capture.sh --dry-run    # prints the command it would run; calls nothing
+```
+
+The plist points at the main checkout, `~/Projects/tempest-forecast-verify`. Each attempt
+appends one timestamped line to **`~/Library/Logs/scoreboard-capture.log`**.
 
 ## Claim deadline line (verdict card, 2026-12-07)
 
@@ -68,6 +104,7 @@ light and dark themes follow automatically. Do not remove it or hard-code the da
 python3 -m unittest test_extract test_health test_watchdog   # parsers, scoring, health, watchdog
 node tests/dawg_crypto.test.mjs                               # Dawg journal decrypt interop
 node tests/claim_deadline.test.mjs                            # verdict card's claim-deadline line
+python3 -m unittest test_should_capture                       # capture gate + Mac start script (dry run / fake gh)
 ```
 
 ## House rows: Dawg & Blend
@@ -108,7 +145,10 @@ Full contract, fairness argument and the guard's rationale: **[`docs/dawg-source
 | `notify.py` | Sends the one-per-flag station-health warning email (Gmail SMTP). |
 | `dashboard.html` | Self-contained static page that reads `scores.json` + `health.json`. Two tabs. No frameworks, no external calls. Hand-written (no generator). |
 | `claim_deadline.js` | The verdict card's "Claim by …" line: state + wording from `milestones.claim_deadline` and the verdict. Tested by `tests/claim_deadline.test.mjs`. |
-| `.github/workflows/capture.yml` | The daily cron that ties it together. |
+| `.github/workflows/capture.yml` | The daily job that ties it together (started by the Mac; GitHub's cron is the backup). |
+| `should_capture.py` | The gate at the top of the job: capture now, or is today already done? Tested by `test_should_capture.py`. |
+| `tools/start-capture.sh` | The Mac's 6:23 AM start (`gh workflow run … -f only_if_missing=true`, 3 tries). `--dry-run` calls nothing. |
+| `launchd/com.taylor.scoreboard-capture.plist` | The LaunchAgent that runs it daily at 06:23 local. |
 
 ## Configuration
 

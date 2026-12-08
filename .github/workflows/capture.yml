@@ -3,16 +3,23 @@
 name: daily-forecast-capture
 on:
   schedule:
-    # 11:23 UTC: off the congested top-of-hour (observed drift 1.2-3.8 h past 11:00), and
-    # after the Mac publishes the 05:35 ET house-AI forecast. = 07:23 EDT / 06:23 EST.
-    # (Was 10:23 UTC. A punctual winter run at 05:23 EST would beat Dawg's 05:35 call to the
-    # gist every day and fetch yesterday's file — which capture.py's freshness gate then
-    # correctly refuses, losing the row. One hour later clears the call in both halves of
-    # the year while staying well inside the same morning.)
+    # GitHub's timer is now the BACKUP. The Mac starts the capture at 6:23 AM local every day
+    # (launchd/com.taylor.scoreboard-capture.plist -> tools/start-capture.sh, a
+    # workflow_dispatch with only_if_missing=true), because GitHub's scheduler started this run
+    # 6-13 h late almost every day in Nov-Dec 2026 and skipped 2026-12-01 outright when the
+    # delay slid past midnight Eastern. When this timer does fire, the gate below (should_capture.py)
+    # does nothing if today is already captured or it is before 6:00 AM Eastern.
+    # 11:23 UTC = 06:23 EST / 07:23 EDT, after Dawg's 05:35 ET house forecast reaches the gist.
     - cron: "23 11 * * *"
-  workflow_dispatch: {}     # manual trigger for testing
+  workflow_dispatch:
+    inputs:
+      only_if_missing:
+        description: "Only capture if today is not captured yet (the Mac's morning start). Leave off to always capture."
+        type: boolean
+        default: false
 concurrency:
-  group: capture            # never let two capture runs race the same data/ + scores.json push
+  group: capture            # never let two capture runs race the same data/ + scores.json push;
+                            # also what makes a second run's checkout see the first run's commit
 jobs:
   capture:
     runs-on: ubuntu-latest
@@ -22,44 +29,57 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
 
+      # Gate: should this run capture at all? Prints one reason line (log + job summary) and
+      # sets steps.gate.outputs.capture to true/false. Fails OPEN: if the gate crashes or
+      # prints nothing, every condition below is `!= 'false'`, so the run captures as before.
+      # When it says false, the run ends green having done nothing else.
+      - name: Capture gate
+        id: gate
+        continue-on-error: true
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          ONLY_IF_MISSING: ${{ inputs.only_if_missing }}
+        run: python should_capture.py --event "$EVENT_NAME" --only-if-missing "$ONLY_IF_MISSING"
+
       # Core capture. Fails LOUD (exit 1) if the irreplaceable Tempest snapshot is missed,
       # but the commit step below still runs so whatever WAS captured is never lost.
       - name: Capture forecasts
         env:
           TEMPEST_TOKEN: ${{ secrets.TEMPEST_TOKEN }}
           TEMPEST_STATION_ID: ${{ secrets.TEMPEST_STATION_ID }}
+        if: steps.gate.outputs.capture != 'false'
         run: python capture.py
 
       # Parser/scoring smoke tests (NWS attribution, missing-field tolerance, unit
       # conversions, NaN guard, DM). The API's documented failure mode is silently dropping
       # fields — this is the insurance. Runs even if capture failed; a red test blocks scoring.
       - name: Run tests
-        if: always()
-        run: python -m unittest test_extract test_health
+        if: always() && steps.gate.outputs.capture != 'false'
+        run: python -m unittest test_extract test_health test_should_capture
 
       # Re-score from all snapshots into scores.json. Runs even if capture failed, so the
       # dashboard reflects the latest scorable data. extract.py never crashes the run.
       - name: Extract scores
-        if: always()
+        if: always() && steps.gate.outputs.capture != 'false'
         run: python extract.py
 
       # Station-health monitor: compare Tempest daily aggregates vs the 3 verified anchors,
       # emit health.json + anchors.csv, maintain the flag log. Never crashes the run.
       - name: Compute station health
-        if: always()
+        if: always() && steps.gate.outputs.capture != 'false'
         run: python health.py
 
       # Send the one-per-flag warning email (only if health.py queued a NEW flag). No-ops
       # cleanly when there's nothing pending or the Gmail secrets aren't configured.
       - name: Send station-health warning email
-        if: always()
+        if: always() && steps.gate.outputs.capture != 'false'
         env:
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
         run: python notify.py
 
       - name: Commit snapshots + scores
-        if: always()
+        if: always() && steps.gate.outputs.capture != 'false'
         run: |
           git config user.name "forecast-capture-bot"
           git config user.email "actions@github.com"
