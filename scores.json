@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T11:23:16Z",
+  "generated_at": "2026-12-25T11:23:20Z",
   "install_date": "2026-05-31",
   "milestones": {
     "window_opens": "2026-08-01",
@@ -8,9 +8,9 @@
   },
   "verdict": {
     "status": "TEMPEST BEHIND",
-    "headline": "Tempest is within 3\u00b0F on 56% of days vs NBM's 60% \u2014 behind the best public forecast over the last 90 days.",
+    "headline": "Tempest is within 3\u00b0F on 57% of days vs NBM's 60% \u2014 behind the best public forecast over the last 90 days.",
     "n_days": 88,
-    "dm_p_value": 0.0021,
+    "dm_p_value": 0.0025,
     "best_public": "NBM"
   },
   "standings": {
@@ -19,26 +19,26 @@
         "source": "Dawg",
         "mae": 2.22,
         "pct_within_3f": 72,
-        "csi": 0.63,
+        "csi": 0.65,
         "brier": 0.076,
-        "n_days": 95,
+        "n_days": 96,
         "house": true
       },
       {
         "source": "NWS",
-        "mae": 2.27,
-        "pct_within_3f": 73,
+        "mae": 2.32,
+        "pct_within_3f": 72,
         "csi": 0.46,
-        "brier": 0.149,
-        "n_days": 197
+        "brier": 0.15,
+        "n_days": 198
       },
       {
         "source": "Blend",
-        "mae": 2.28,
+        "mae": 2.33,
         "pct_within_3f": 72,
         "csi": 0.62,
-        "brier": 0.12,
-        "n_days": 198,
+        "brier": 0.119,
+        "n_days": 199,
         "house": true
       },
       {
@@ -47,7 +47,7 @@
         "pct_within_3f": 67,
         "csi": 0.38,
         "brier": 0.164,
-        "n_days": 196
+        "n_days": 197
       },
       {
         "source": "Tempest",
@@ -55,41 +55,41 @@
         "pct_within_3f": 66,
         "csi": 0.55,
         "brier": 0.137,
-        "n_days": 198
+        "n_days": 199
       },
       {
         "source": "GFS",
-        "mae": 2.6,
+        "mae": 2.59,
         "pct_within_3f": 66,
         "csi": 0.38,
         "brier": 0.164,
-        "n_days": 196
+        "n_days": 197
       },
       {
         "source": "ECMWF",
-        "mae": 3.02,
-        "pct_within_3f": 54,
+        "mae": 3.01,
+        "pct_within_3f": 55,
         "csi": 0.65,
         "brier": 0.119,
-        "n_days": 196
+        "n_days": 197
       }
     ],
     "lead2": [
       {
         "source": "NWS",
-        "mae": 2.43,
+        "mae": 2.48,
         "pct_within_3f": 70,
-        "csi": 0.45,
-        "brier": 0.147,
-        "n_days": 196
+        "csi": 0.46,
+        "brier": 0.148,
+        "n_days": 197
       },
       {
         "source": "Blend",
-        "mae": 2.44,
-        "pct_within_3f": 70,
+        "mae": 2.49,
+        "pct_within_3f": 69,
         "csi": 0.55,
         "brier": 0.139,
-        "n_days": 197,
+        "n_days": 198,
         "house": true
       },
       {
@@ -98,160 +98,160 @@
         "pct_within_3f": 66,
         "csi": 0.46,
         "brier": 0.154,
-        "n_days": 195
+        "n_days": 196
       },
       {
         "source": "Dawg",
-        "mae": 2.63,
+        "mae": 2.61,
         "pct_within_3f": 65,
-        "csi": 0.52,
-        "brier": 0.095,
-        "n_days": 94,
+        "csi": 0.53,
+        "brier": 0.094,
+        "n_days": 95,
         "house": true
       },
       {
         "source": "Tempest",
-        "mae": 2.64,
+        "mae": 2.63,
         "pct_within_3f": 65,
         "csi": 0.49,
         "brier": 0.163,
-        "n_days": 197
+        "n_days": 198
       },
       {
         "source": "GFS",
-        "mae": 2.7,
-        "pct_within_3f": 64,
+        "mae": 2.69,
+        "pct_within_3f": 65,
         "csi": 0.46,
         "brier": 0.154,
-        "n_days": 195
+        "n_days": 196
       },
       {
         "source": "ECMWF",
-        "mae": 3.12,
+        "mae": 3.11,
         "pct_within_3f": 52,
-        "csi": 0.57,
-        "brier": 0.138,
-        "n_days": 195
+        "csi": 0.58,
+        "brier": 0.137,
+        "n_days": 196
       }
     ],
     "lead3": [
       {
         "source": "Blend",
-        "mae": 2.6,
+        "mae": 2.65,
         "pct_within_3f": 66,
-        "csi": 0.43,
-        "brier": 0.151,
-        "n_days": 196,
+        "csi": 0.44,
+        "brier": 0.15,
+        "n_days": 197,
         "house": true
       },
       {
         "source": "NWS",
-        "mae": 2.61,
+        "mae": 2.66,
         "pct_within_3f": 66,
         "csi": 0.39,
-        "brier": 0.169,
-        "n_days": 195
-      },
-      {
-        "source": "NBM",
-        "mae": 2.72,
-        "pct_within_3f": 61,
-        "csi": 0.34,
-        "brier": 0.174,
-        "n_days": 194
-      },
-      {
-        "source": "Tempest",
-        "mae": 2.87,
-        "pct_within_3f": 58,
-        "csi": 0.36,
-        "brier": 0.174,
+        "brier": 0.17,
         "n_days": 196
       },
       {
+        "source": "NBM",
+        "mae": 2.71,
+        "pct_within_3f": 61,
+        "csi": 0.35,
+        "brier": 0.173,
+        "n_days": 195
+      },
+      {
+        "source": "Tempest",
+        "mae": 2.86,
+        "pct_within_3f": 58,
+        "csi": 0.36,
+        "brier": 0.174,
+        "n_days": 197
+      },
+      {
         "source": "Dawg",
-        "mae": 2.91,
-        "pct_within_3f": 60,
-        "csi": 0.55,
+        "mae": 2.88,
+        "pct_within_3f": 61,
+        "csi": 0.57,
         "brier": 0.091,
-        "n_days": 93,
+        "n_days": 94,
         "house": true
       },
       {
         "source": "GFS",
         "mae": 3.15,
         "pct_within_3f": 61,
-        "csi": 0.34,
-        "brier": 0.174,
-        "n_days": 194
+        "csi": 0.35,
+        "brier": 0.173,
+        "n_days": 195
       },
       {
         "source": "ECMWF",
-        "mae": 3.33,
-        "pct_within_3f": 49,
+        "mae": 3.32,
+        "pct_within_3f": 50,
         "csi": 0.49,
-        "brier": 0.147,
-        "n_days": 194
+        "brier": 0.146,
+        "n_days": 195
       }
     ],
     "blend": [
       {
         "source": "Blend",
-        "mae": 2.44,
+        "mae": 2.49,
         "pct_within_3f": 69,
         "csi": 0.54,
-        "brier": 0.137,
-        "n_days": 200,
+        "brier": 0.136,
+        "n_days": 201,
         "house": true
       },
       {
         "source": "NWS",
-        "mae": 2.44,
+        "mae": 2.49,
         "pct_within_3f": 69,
         "csi": 0.43,
-        "brier": 0.155,
-        "n_days": 200
+        "brier": 0.156,
+        "n_days": 201
       },
       {
         "source": "NBM",
         "mae": 2.53,
         "pct_within_3f": 65,
-        "csi": 0.39,
+        "csi": 0.4,
         "brier": 0.164,
-        "n_days": 200
+        "n_days": 201
       },
       {
         "source": "Dawg",
-        "mae": 2.58,
+        "mae": 2.57,
         "pct_within_3f": 66,
-        "csi": 0.57,
+        "csi": 0.58,
         "brier": 0.087,
-        "n_days": 99,
+        "n_days": 100,
         "house": true
       },
       {
         "source": "Tempest",
         "mae": 2.67,
         "pct_within_3f": 63,
-        "csi": 0.46,
+        "csi": 0.47,
         "brier": 0.158,
-        "n_days": 200
+        "n_days": 201
       },
       {
         "source": "GFS",
-        "mae": 2.82,
+        "mae": 2.81,
         "pct_within_3f": 64,
-        "csi": 0.39,
+        "csi": 0.4,
         "brier": 0.164,
-        "n_days": 200
+        "n_days": 201
       },
       {
         "source": "ECMWF",
-        "mae": 3.16,
+        "mae": 3.15,
         "pct_within_3f": 52,
-        "csi": 0.57,
-        "brier": 0.135,
-        "n_days": 200
+        "csi": 0.58,
+        "brier": 0.134,
+        "n_days": 201
       }
     ]
   },
@@ -533,46 +533,39 @@
     },
     {
       "week": "2026-12-21",
-      "Tempest": 4.7,
-      "Dawg": 3.2,
-      "Blend": 3.7,
-      "NBM": 4.58,
-      "ECMWF": 4.47,
-      "NWS": 3.7,
-      "GFS": 4.05
+      "Tempest": 4.19,
+      "Dawg": 2.94,
+      "Blend": 5.74,
+      "NBM": 4.04,
+      "ECMWF": 3.56,
+      "NWS": 5.74,
+      "GFS": 3.4
     }
   ],
   "busts": [
+    {
+      "date": "2026-12-24",
+      "source": "NWS",
+      "var": "high",
+      "forecast": 50,
+      "actual": 64
+    },
+    {
+      "date": "2026-12-24",
+      "source": "Blend",
+      "var": "high",
+      "forecast": 50,
+      "actual": 64
+    },
     {
       "date": "2026-12-18",
       "source": "GFS",
       "var": "high",
       "forecast": 48,
       "actual": 56
-    },
-    {
-      "date": "2026-12-19",
-      "source": "GFS",
-      "var": "high",
-      "forecast": 46,
-      "actual": 53
-    },
-    {
-      "date": "2026-12-17",
-      "source": "GFS",
-      "var": "high",
-      "forecast": 41,
-      "actual": 48
     }
   ],
   "rain_compare": [
-    {
-      "date": "2026-12-03",
-      "tempest_raw": 0.0,
-      "tempest_corrected": 0.0,
-      "cocorahs": null,
-      "flag": null
-    },
     {
       "date": "2026-12-04",
       "tempest_raw": 0.817,
@@ -710,6 +703,13 @@
       "date": "2026-12-23",
       "tempest_raw": 1.684,
       "tempest_corrected": 1.684,
+      "cocorahs": 1.0,
+      "flag": null
+    },
+    {
+      "date": "2026-12-24",
+      "tempest_raw": 0.36,
+      "tempest_corrected": 0.36,
       "cocorahs": null,
       "flag": null
     }
@@ -718,74 +718,74 @@
     "rolling90": {
       "key": "rolling90",
       "label": "Rolling 90 days",
-      "start": "2026-09-25",
-      "end": "2026-12-23",
+      "start": "2026-09-26",
+      "end": "2026-12-24",
       "n_days": 88,
       "standings_lead1": [
         {
           "source": "Dawg",
-          "mae": 2.3,
+          "mae": 2.29,
           "pct_within_3f": 69,
-          "csi": 0.61,
+          "csi": 0.63,
           "brier": 0.07,
           "n_days": 85,
           "house": true
         },
         {
           "source": "NBM",
-          "mae": 2.64,
+          "mae": 2.63,
           "pct_within_3f": 60,
-          "csi": 0.56,
-          "brier": 0.082,
+          "csi": 0.54,
+          "brier": 0.086,
           "n_days": 86
         },
         {
           "source": "Blend",
-          "mae": 2.76,
+          "mae": 2.86,
           "pct_within_3f": 61,
-          "csi": 0.68,
-          "brier": 0.066,
+          "csi": 0.69,
+          "brier": 0.067,
           "n_days": 88,
           "house": true
         },
         {
           "source": "NWS",
-          "mae": 2.76,
+          "mae": 2.86,
           "pct_within_3f": 61,
-          "csi": 0.68,
-          "brier": 0.067,
+          "csi": 0.65,
+          "brier": 0.07,
           "n_days": 88
         },
         {
           "source": "Tempest",
           "mae": 2.89,
-          "pct_within_3f": 56,
-          "csi": 0.65,
-          "brier": 0.075,
+          "pct_within_3f": 57,
+          "csi": 0.67,
+          "brier": 0.076,
           "n_days": 88
         },
         {
           "source": "GFS",
-          "mae": 3.25,
-          "pct_within_3f": 49,
-          "csi": 0.56,
-          "brier": 0.082,
+          "mae": 3.21,
+          "pct_within_3f": 51,
+          "csi": 0.54,
+          "brier": 0.086,
           "n_days": 86
         },
         {
           "source": "ECMWF",
-          "mae": 3.55,
+          "mae": 3.54,
           "pct_within_3f": 40,
-          "csi": 0.72,
-          "brier": 0.065,
+          "csi": 0.73,
+          "brier": 0.066,
           "n_days": 86
         }
       ],
       "verdict": {
         "status": "TEMPEST BEHIND",
-        "headline": "Tempest is within 3\u00b0F on 56% of days vs NBM's 60% \u2014 behind the best public forecast over the last 90 days.",
+        "headline": "Tempest is within 3\u00b0F on 57% of days vs NBM's 60% \u2014 behind the best public forecast over the last 90 days.",
         "n_days": 88,
-        "dm_p_value": 0.0021,
+        "dm_p_value": 0.0025,
         "best_public": "NBM"
       },
       "winners": {
@@ -793,32 +793,32 @@
           "metric": "mae",
           "better": "low",
           "leader": "Dawg",
-          "leader_value": 2.3,
+          "leader_value": 2.29,
           "tempest": 2.89,
           "rival": "NBM",
-          "rival_value": 2.64,
+          "rival_value": 2.63,
           "tempest_wins_rival": false,
-          "tempest_pct_within_3f": 56,
+          "tempest_pct_within_3f": 57,
           "rival_pct_within_3f": 60
         },
         "precip_occurrence": {
           "metric": "csi",
           "better": "high",
           "leader": "ECMWF",
-          "leader_value": 0.72,
-          "tempest": 0.65,
+          "leader_value": 0.73,
+          "tempest": 0.67,
           "rival": "NBM",
-          "rival_value": 0.56,
+          "rival_value": 0.54,
           "tempest_wins_rival": true
         },
         "pop_calibration": {
           "metric": "brier",
           "better": "low",
           "leader": "ECMWF",
-          "leader_value": 0.065,
-          "tempest": 0.075,
+          "leader_value": 0.066,
+          "tempest": 0.076,
           "rival": "NBM",
-          "rival_value": 0.082,
+          "rival_value": 0.086,
           "tempest_wins_rival": true
         }
       },
@@ -829,42 +829,42 @@
       "key": "since_epoch",
       "label": "Since Aug 1 \u00b7 advantage window",
       "start": "2026-08-01",
-      "end": "2026-12-23",
-      "n_days": 143,
+      "end": "2026-12-24",
+      "n_days": 144,
       "standings_lead1": [
         {
           "source": "Dawg",
           "mae": 2.22,
           "pct_within_3f": 72,
-          "csi": 0.63,
+          "csi": 0.65,
           "brier": 0.076,
-          "n_days": 95,
+          "n_days": 96,
           "house": true
         },
         {
           "source": "Blend",
-          "mae": 2.37,
+          "mae": 2.43,
           "pct_within_3f": 70,
-          "csi": 0.6,
+          "csi": 0.61,
           "brier": 0.104,
-          "n_days": 143,
+          "n_days": 144,
           "house": true
         },
         {
           "source": "NWS",
-          "mae": 2.37,
+          "mae": 2.43,
           "pct_within_3f": 70,
-          "csi": 0.53,
-          "brier": 0.119,
-          "n_days": 142
+          "csi": 0.52,
+          "brier": 0.12,
+          "n_days": 143
         },
         {
           "source": "NBM",
           "mae": 2.49,
-          "pct_within_3f": 65,
-          "csi": 0.41,
-          "brier": 0.141,
-          "n_days": 141
+          "pct_within_3f": 64,
+          "csi": 0.4,
+          "brier": 0.142,
+          "n_days": 142
         },
         {
           "source": "Tempest",
@@ -872,30 +872,30 @@
           "pct_within_3f": 64,
           "csi": 0.53,
           "brier": 0.117,
-          "n_days": 143
+          "n_days": 144
         },
         {
           "source": "GFS",
-          "mae": 2.74,
-          "pct_within_3f": 62,
-          "csi": 0.41,
-          "brier": 0.141,
-          "n_days": 141
+          "mae": 2.73,
+          "pct_within_3f": 63,
+          "csi": 0.4,
+          "brier": 0.142,
+          "n_days": 142
         },
         {
           "source": "ECMWF",
-          "mae": 3.2,
+          "mae": 3.19,
           "pct_within_3f": 50,
-          "csi": 0.62,
-          "brier": 0.104,
-          "n_days": 141
+          "csi": 0.63,
+          "brier": 0.103,
+          "n_days": 142
         }
       ],
       "verdict": {
-        "status": "TEMPEST BEHIND",
-        "headline": "Tempest is within 3\u00b0F on 64% of days vs NWS's 70% \u2014 behind the best public forecast since the advantage window opened Aug 1.",
-        "n_days": 143,
-        "dm_p_value": 0.038,
+        "status": "TIED",
+        "headline": "Tempest is within 3\u00b0F on 64% of days vs NWS's 70% \u2014 statistically tied with the best public forecast since the advantage window opened Aug 1.",
+        "n_days": 144,
+        "dm_p_value": 0.1879,
         "best_public": "NWS"
       },
       "winners": {
@@ -906,7 +906,7 @@
           "leader_value": 2.22,
           "tempest": 2.61,
           "rival": "NWS",
-          "rival_value": 2.37,
+          "rival_value": 2.43,
           "tempest_wins_rival": false,
           "tempest_pct_within_3f": 64,
           "rival_pct_within_3f": 70
@@ -915,11 +915,11 @@
           "metric": "csi",
           "better": "high",
           "leader": "Dawg",
-          "leader_value": 0.63,
+          "leader_value": 0.65,
           "tempest": 0.53,
           "rival": "NWS",
-          "rival_value": 0.53,
-          "tempest_wins_rival": false
+          "rival_value": 0.52,
+          "tempest_wins_rival": true
         },
         "pop_calibration": {
           "metric": "brier",
@@ -928,7 +928,7 @@
           "leader_value": 0.076,
           "tempest": 0.117,
           "rival": "NWS",
-          "rival_value": 0.119,
+          "rival_value": 0.12,
           "tempest_wins_rival": true
         }
       },
@@ -937,66 +937,66 @@
     "rolling28": {
       "key": "rolling28",
       "label": "Last 28 days \u00b7 trend only",
-      "start": "2026-11-26",
-      "end": "2026-12-23",
+      "start": "2026-11-27",
+      "end": "2026-12-24",
       "n_days": 26,
       "standings_lead1": [
         {
           "source": "Dawg",
-          "mae": 2.66,
-          "pct_within_3f": 62,
+          "mae": 2.72,
+          "pct_within_3f": 60,
           "csi": 0.69,
-          "brier": 0.09,
+          "brier": 0.092,
           "n_days": 25,
           "house": true
         },
         {
           "source": "NBM",
-          "mae": 2.88,
-          "pct_within_3f": 58,
-          "csi": 0.75,
-          "brier": 0.096,
+          "mae": 2.97,
+          "pct_within_3f": 56,
+          "csi": 0.67,
+          "brier": 0.107,
           "n_days": 26
         },
         {
           "source": "Tempest",
-          "mae": 3.03,
+          "mae": 3.11,
           "pct_within_3f": 56,
           "csi": 0.71,
-          "brier": 0.108,
+          "brier": 0.112,
           "n_days": 26
         },
         {
           "source": "ECMWF",
-          "mae": 3.32,
-          "pct_within_3f": 44,
+          "mae": 3.24,
+          "pct_within_3f": 46,
           "csi": 0.75,
-          "brier": 0.092,
+          "brier": 0.093,
+          "n_days": 26
+        },
+        {
+          "source": "GFS",
+          "mae": 3.75,
+          "pct_within_3f": 40,
+          "csi": 0.67,
+          "brier": 0.107,
           "n_days": 26
         },
         {
           "source": "Blend",
-          "mae": 3.53,
-          "pct_within_3f": 46,
+          "mae": 3.87,
+          "pct_within_3f": 44,
           "csi": 0.75,
-          "brier": 0.095,
+          "brier": 0.098,
           "n_days": 26,
           "house": true
         },
         {
           "source": "NWS",
-          "mae": 3.53,
-          "pct_within_3f": 46,
-          "csi": 0.82,
-          "brier": 0.08,
-          "n_days": 26
-        },
-        {
-          "source": "GFS",
-          "mae": 3.76,
-          "pct_within_3f": 40,
-          "csi": 0.75,
-          "brier": 0.096,
+          "mae": 3.87,
+          "pct_within_3f": 44,
+          "csi": 0.73,
+          "brier": 0.087,
           "n_days": 26
         }
       ],
@@ -1006,33 +1006,33 @@
       "key": "all_time",
       "label": "All-time \u00b7 context",
       "start": "2026-06-05",
-      "end": "2026-12-23",
-      "n_days": 198,
+      "end": "2026-12-24",
+      "n_days": 199,
       "standings_lead1": [
         {
           "source": "Dawg",
           "mae": 2.22,
           "pct_within_3f": 72,
-          "csi": 0.63,
+          "csi": 0.65,
           "brier": 0.076,
-          "n_days": 95,
+          "n_days": 96,
           "house": true
         },
         {
           "source": "NWS",
-          "mae": 2.27,
-          "pct_within_3f": 73,
+          "mae": 2.32,
+          "pct_within_3f": 72,
           "csi": 0.46,
-          "brier": 0.149,
-          "n_days": 197
+          "brier": 0.15,
+          "n_days": 198
         },
         {
           "source": "Blend",
-          "mae": 2.28,
+          "mae": 2.33,
           "pct_within_3f": 72,
           "csi": 0.62,
-          "brier": 0.12,
-          "n_days": 198,
+          "brier": 0.119,
+          "n_days": 199,
           "house": true
         },
         {
@@ -1041,7 +1041,7 @@
           "pct_within_3f": 67,
           "csi": 0.38,
           "brier": 0.164,
-          "n_days": 196
+          "n_days": 197
         },
         {
           "source": "Tempest",
@@ -1049,30 +1049,30 @@
           "pct_within_3f": 66,
           "csi": 0.55,
           "brier": 0.137,
-          "n_days": 198
+          "n_days": 199
         },
         {
           "source": "GFS",
-          "mae": 2.6,
+          "mae": 2.59,
           "pct_within_3f": 66,
           "csi": 0.38,
           "brier": 0.164,
-          "n_days": 196
+          "n_days": 197
         },
         {
           "source": "ECMWF",
-          "mae": 3.02,
-          "pct_within_3f": 54,
+          "mae": 3.01,
+          "pct_within_3f": 55,
           "csi": 0.65,
           "brier": 0.119,
-          "n_days": 196
+          "n_days": 197
         }
       ],
       "verdict": {
-        "status": "TEMPEST BEHIND",
-        "headline": "Tempest is within 3\u00b0F on 66% of days vs NWS's 73% \u2014 behind the best public forecast over all scored days.",
-        "n_days": 198,
-        "dm_p_value": 0.0118,
+        "status": "TIED",
+        "headline": "Tempest is within 3\u00b0F on 66% of days vs NWS's 72% \u2014 statistically tied with the best public forecast over all scored days.",
+        "n_days": 199,
+        "dm_p_value": 0.074,
         "best_public": "NWS"
       },
       "winners": {
@@ -1083,15 +1083,15 @@
           "leader_value": 2.22,
           "tempest": 2.51,
           "rival": "NWS",
-          "rival_value": 2.27,
+          "rival_value": 2.32,
           "tempest_wins_rival": false,
           "tempest_pct_within_3f": 66,
-          "rival_pct_within_3f": 73
+          "rival_pct_within_3f": 72
         },
         "precip_occurrence": {
           "metric": "csi",
           "better": "high",
-          "leader": "ECMWF",
+          "leader": "Dawg",
           "leader_value": 0.65,
           "tempest": 0.55,
           "rival": "NWS",
@@ -1105,7 +1105,7 @@
           "leader_value": 0.076,
           "tempest": 0.137,
           "rival": "NWS",
-          "rival_value": 0.149,
+          "rival_value": 0.15,
           "tempest_wins_rival": true
         }
       }
@@ -2353,19 +2353,28 @@
       "best_mae": 2.64,
       "dm_p": 0.0021,
       "status": "TEMPEST BEHIND"
+    },
+    {
+      "date": "2026-12-25",
+      "window_n": 88,
+      "tempest_mae": 2.89,
+      "best_public": "NBM",
+      "best_mae": 2.63,
+      "dm_p": 0.0025,
+      "status": "TEMPEST BEHIND"
     }
   ],
   "nbm_twin": {
-    "n_days": 196,
-    "r_all_time": 0.93,
+    "n_days": 197,
+    "r_all_time": 0.94,
     "r_28d": 0.93,
     "bias_all_time": {
-      "tempest": -1.98,
-      "nbm": -2.19
+      "tempest": -1.96,
+      "nbm": -2.18
     },
     "bias_28d": {
-      "tempest": -2.16,
-      "nbm": -1.61
+      "tempest": -2.05,
+      "nbm": -1.56
     },
     "weekly": [
       {
@@ -2515,8 +2524,8 @@
       },
       {
         "week": "2026-12-21",
-        "tempest_bias": -3.57,
-        "nbm_bias": -2.3
+        "tempest_bias": -2.05,
+        "nbm_bias": -1.32
       }
     ]
   },
@@ -2525,53 +2534,53 @@
       "public": false,
       "house": false,
       "first_date": "2026-06-05",
-      "n_days": 198
+      "n_days": 199
     },
     "Dawg": {
       "public": false,
       "house": true,
       "first_date": "2026-09-15",
-      "n_days": 95
+      "n_days": 96
     },
     "Blend": {
       "public": false,
       "house": true,
       "first_date": "2026-06-05",
-      "n_days": 198
+      "n_days": 199
     },
     "NBM": {
       "public": true,
       "house": false,
       "first_date": "2026-06-05",
-      "n_days": 196
+      "n_days": 197
     },
     "ECMWF": {
       "public": true,
       "house": false,
       "first_date": "2026-06-05",
-      "n_days": 196
+      "n_days": 197
     },
     "NWS": {
       "public": true,
       "house": false,
       "first_date": "2026-06-05",
-      "n_days": 197
+      "n_days": 198
     },
     "GFS": {
       "public": true,
       "house": false,
       "first_date": "2026-06-05",
-      "n_days": 196
+      "n_days": 197
     }
   },
   "data_health": {
-    "capture_days": 204,
+    "capture_days": 205,
     "capture_misses": 2,
-    "station_online_streak": 23,
+    "station_online_streak": 24,
     "hub_online": true,
     "cocorahs_ok": true,
     "last_snapshot_hours_ago": 0,
-    "battery_volts": 2.61,
+    "battery_volts": 2.6,
     "battery_warn": false,
     "rain_sensor_ok": true,
     "sensor_faults": null,
