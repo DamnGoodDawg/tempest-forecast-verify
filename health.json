@@ -1,36 +1,36 @@
 {
-  "generated_at": "2026-12-27T11:23:21Z",
-  "last_check": "2026-12-27T11:23:21Z",
-  "next_check": "2026-12-28T11:23:21Z",
+  "generated_at": "2026-12-28T11:23:28Z",
+  "last_check": "2026-12-28T11:23:28Z",
+  "next_check": "2026-12-29T11:23:28Z",
   "overall": "OK",
   "summary": "All variables within their normal range vs the verified anchors.",
-  "days_monitored": 210,
+  "days_monitored": 211,
   "active_watches": 0,
   "confirmed_faults": 0,
   "last_email": null,
   "location": "Statham, GA",
   "current_obs": {
-    "as_of": "2026-12-27T11:22:41Z",
+    "as_of": "2026-12-28T11:23:22Z",
     "stations": {
       "Tempest": {
-        "temp": 40.6,
-        "rh": 70,
-        "wind": 1.1,
-        "pressure": 1022.1,
-        "as_of": "2026-12-27T11:22:41Z"
+        "temp": 34.9,
+        "rh": 94,
+        "wind": 1.6,
+        "pressure": 1016.4,
+        "as_of": "2026-12-28T11:23:22Z"
       },
       "KWDR": {
-        "as_of": "2026-12-27T11:15:00Z",
-        "temp": 39.2,
-        "rh": 70,
-        "pressure": 1022.4
+        "as_of": "2026-12-28T11:15:00Z",
+        "temp": 33.8,
+        "rh": 93,
+        "pressure": 1017.0
       },
       "KAHN": {
-        "as_of": "2026-12-27T10:51:00Z",
-        "temp": 39.9,
-        "rh": 65,
-        "wind": 5.8,
-        "pressure": 1022.4
+        "as_of": "2026-12-28T10:51:00Z",
+        "temp": 37.0,
+        "rh": 82,
+        "wind": 8.1,
+        "pressure": 1015.7
       }
     }
   },
@@ -89,22 +89,22 @@
       "unit": "\u00b0F",
       "state": "OK",
       "days_in_state": 0,
-      "current": 44.5,
+      "current": 44.3,
       "offsets_7d": {
-        "KWDR": -0.09,
-        "KAHN": -1.58,
-        "WATUGA": -0.78
+        "KWDR": 0.27,
+        "KAHN": -1.42,
+        "WATUGA": -2.46
       },
       "band": [
-        -9.09,
-        9.64
+        -9.17,
+        9.56
       ],
       "trend": [
         {
           "week": "2026-09-28",
-          "KWDR": 1.27,
-          "KAHN": 0.07,
-          "WATUGA": -2.11
+          "KWDR": 1.29,
+          "KAHN": 0.59,
+          "WATUGA": -5.44
         },
         {
           "week": "2026-10-05",
@@ -174,9 +174,9 @@
         },
         {
           "week": "2026-12-21",
-          "KWDR": 0.07,
-          "KAHN": -1.68,
-          "WATUGA": -1.39
+          "KWDR": 0.27,
+          "KAHN": -1.42,
+          "WATUGA": -2.46
         }
       ],
       "trend_only": false
@@ -187,15 +187,15 @@
       "unit": "pts",
       "state": "OK",
       "days_in_state": 0,
-      "current": 70.6,
+      "current": 73.9,
       "offsets_7d": {
-        "KWDR": 2.68,
-        "KAHN": 6.25,
-        "WATUGA": -0.04
+        "KWDR": 2.05,
+        "KAHN": 5.09,
+        "WATUGA": 3.67
       },
       "band": [
-        -14.54,
-        19.0
+        -14.53,
+        18.99
       ],
       "trend": [],
       "trend_only": false
@@ -208,12 +208,12 @@
       "days_in_state": 0,
       "current": 2.3,
       "offsets_7d": {
-        "KAHN": -2.15,
-        "WATUGA": -1.86
+        "KAHN": -2.76,
+        "WATUGA": -2.73
       },
       "band": [
-        -7.23,
-        1.34
+        -7.17,
+        1.46
       ],
       "trend": [],
       "trend_only": true
@@ -226,12 +226,12 @@
       "days_in_state": 0,
       "current": 1017.8,
       "offsets_7d": {
-        "KWDR": -1.92,
-        "KAHN": -1.03
+        "KWDR": -1.88,
+        "KAHN": -0.91
       },
       "band": [
-        -3.13,
-        -0.7
+        -3.08,
+        -0.65
       ],
       "trend": [],
       "trend_only": false
@@ -250,11 +250,11 @@
     }
   ],
   "high_check": {
-    "n_days": 193,
+    "n_days": 194,
     "anchors": {
       "KAHN": {
-        "n": 193,
-        "all": 0.93,
+        "n": 194,
+        "all": 0.92,
         "n_calm_sunny": 47,
         "n_windy": 66,
         "calm_sunny": 1.54,
@@ -262,8 +262,8 @@
         "split_delta": 1.21
       },
       "KWDR": {
-        "n": 185,
-        "all": 3.17,
+        "n": 186,
+        "all": 3.16,
         "n_calm_sunny": 46,
         "n_windy": 62,
         "calm_sunny": 4.0,
