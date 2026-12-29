@@ -1276,5 +1276,14 @@
     "best_mae": 2.67,
     "dm_p": 0.0067,
     "status": "TEMPEST BEHIND"
+  },
+  {
+    "date": "2026-12-29",
+    "window_n": 88,
+    "tempest_mae": 2.89,
+    "best_public": "NBM",
+    "best_mae": 2.66,
+    "dm_p": 0.01,
+    "status": "TEMPEST BEHIND"
   }
 ]
