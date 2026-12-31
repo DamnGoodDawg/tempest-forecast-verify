@@ -75,35 +75,18 @@ tools/start-capture.sh --dry-run    # prints the command it would run; calls not
 The plist points at the main checkout, `~/Projects/tempest-forecast-verify`. Each attempt
 appends one timestamped line to **`~/Library/Logs/scoreboard-capture.log`**.
 
-## Claim deadline line (verdict card, 2026-12-07)
+## No refund talk, ever (2026-12-31)
 
-The verdict card carries **one extra line** under its stats saying how long is left to act —
-e.g. *"Claim by Jan 25 · 49 days left"*. Owner's rule for this card: *enhance, don't take
-away; keep the look* — it reuses the card's existing `win-note` text style (no new CSS), so
-light and dark themes follow automatically. Do not remove it or hard-code the date.
-
-- **Date:** `scores.json → milestones.claim_deadline`, published by `extract.py`'s `MILESTONES`
-  (the guarantee's "no later than 8 months after the date of purchase" —
-  [`docs/guarantee-terms-2026-08-08.md`](docs/guarantee-terms-2026-08-08.md)). Days left count
-  against **today's Eastern date on the viewer's clock**, so the countdown stays true even if
-  the daily job stalls. No deadline in the feed, an impossible date, or the built-in sample data
-  (feed failed to load) → no line.
-- **Wording by state** (logic in `claim_deadline.js`, shared by the page and its test):
-  deadline passed → *"Claim window closed Jan 25, 2027"* (whatever the verdict);
-  TEMPEST AHEAD → *"Nothing to claim while Tempest leads · window closes Jan 25 · N days left"*;
-  TOO EARLY before the 5-month mark → *"Too early to claim yet · window closes …"*; TOO EARLY or an
-  unknown verdict once claims are open → *"No verdict yet · claim window closes …"* (the terms set
-  no minimum sample, so a data gap must never read as "you can't claim");
-  TIED / TEMPEST BEHIND before the 5-month mark → *"Claims open Oct 31 … · file by Jan 25"*;
-  TIED / TEMPEST BEHIND after it → *"Claim by Jan 25 · N days left"* (last day: *"last day to file"*).
-- **Test:** `node tests/claim_deadline.test.mjs`.
+**Taylor is keeping the station: no sale, no return, no refund claim.** The verdict card's
+claim-deadline line and the guarantee clock were removed, and `claim_deadline` is gone from
+`scores.json`. Nothing here (page, scores, weekly scorecard) may show a claim date, a countdown,
+a claim-or-keep verdict, or advice to file. The forecast scoring itself carries on unchanged.
 
 ## Tests
 
 ```sh
 python3 -m unittest test_extract test_health test_watchdog   # parsers, scoring, health, watchdog
 node tests/dawg_crypto.test.mjs                               # Dawg journal decrypt interop
-node tests/claim_deadline.test.mjs                            # verdict card's claim-deadline line
 python3 -m unittest test_should_capture                       # capture gate + Mac start script (dry run / fake gh)
 ```
 
@@ -144,7 +127,6 @@ Full contract, fairness argument and the guard's rationale: **[`docs/dawg-source
 | `backfill_anchors.py` | One-time METAR-anchor baseline backfill (AWC history) → `anchors_backfill.json`, so flags arm fast. |
 | `notify.py` | Sends the one-per-flag station-health warning email (Gmail SMTP). |
 | `dashboard.html` | Self-contained static page that reads `scores.json` + `health.json`. Two tabs. No frameworks, no external calls. Hand-written (no generator). |
-| `claim_deadline.js` | The verdict card's "Claim by …" line: state + wording from `milestones.claim_deadline` and the verdict. Tested by `tests/claim_deadline.test.mjs`. |
 | `.github/workflows/capture.yml` | The daily job that ties it together (started by the Mac; GitHub's cron is the backup). |
 | `should_capture.py` | The gate at the top of the job: capture now, or is today already done? Tested by `test_should_capture.py`. |
 | `tools/start-capture.sh` | The Mac's 6:23 AM start (`gh workflow run … -f only_if_missing=true`, 3 tries). `--dry-run` calls nothing. |

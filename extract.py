@@ -37,7 +37,9 @@ HISTORY_OUT = os.path.join(BASE, "verdict_history.json")
 NY = ZoneInfo("America/New_York")
 
 INSTALL_DATE = "2026-05-31"
-MILESTONES = {"window_opens": "2026-08-01", "five_month": "2026-10-31", "claim_deadline": "2027-01-25"}
+MILESTONES = {"window_opens": "2026-08-01", "five_month": "2026-10-31"}
+# 2026-12-31: claim_deadline removed for good — Taylor is keeping the station (no sale, return
+# or refund claim). Never publish a claim date, countdown or refund advice again.
 # Dashboard v2 windows (2026-08-08 design): rolling-90 carries the verdict (the guarantee's own
 # "3-month period immediately preceding your request" claim window); EPOCH = 2026-08-01, when
 # WeatherFlow's claimed post-60-day forecast advantage opened — every earlier day is warm-up by

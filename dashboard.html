@@ -871,16 +871,13 @@ table.brier-tbl { width: 100%; border-collapse: collapse; }
   <!-- 1c · dual verdict: per-variable winners (v2) -->
   <section class="card fullpic" id="fullpic" aria-labelledby="fullpic-h" hidden></section>
 
-  <!-- 2 · guarantee clock -->
-  <section class="card clock" id="clock" aria-labelledby="clock-h"></section>
-
   <!-- 3 · standings -->
   <section class="card standings" id="standings" aria-labelledby="standings-h"></section>
 
   <!-- 4 · trend -->
   <section class="card trend" id="trend" aria-labelledby="trend-h"></section>
 
-  <!-- 4b · verdict history (v2 — pick a filing date on stability, not one good morning) -->
+  <!-- 4b · verdict history (v2 — judge on stability, not one good morning) -->
   <section class="card vhistory" id="vhistory" aria-labelledby="vhistory-h" hidden></section>
 
   <!-- 4c · NBM twin (v2 — facts only) -->
@@ -958,7 +955,7 @@ table.brier-tbl { width: 100%; border-collapse: collapse; }
 {
   "generated_at": "2026-08-17T11:42:00Z",
   "install_date": "2026-05-31",
-  "milestones": { "window_opens": "2026-08-01", "five_month": "2026-10-31", "claim_deadline": "2027-01-25" },
+  "milestones": { "window_opens": "2026-08-01", "five_month": "2026-10-31" },
   "verdict": {
     "status": "TIED",
     "headline": "Tempest is within 3°F on 81% of days vs NBM's 79% — statistically tied so far.",
@@ -1248,7 +1245,6 @@ table.brier-tbl { width: 100%; border-collapse: collapse; }
 </script>
 
 <script src="./dawg_crypto.js"></script>
-<script src="./claim_deadline.js"></script>
 <script>
 "use strict";
 /* ============================================================================
@@ -1348,34 +1344,23 @@ function renderVerdict(d) {
   if (w90) {
     winNote = w90.equals_all_time
       ? `<p class="win-note">Judged over the <b>rolling 90-day window</b> — which currently spans all <b class="num">${w90.n_days}</b> scored days, so it's identical to all-time until the earliest days age out (~${esc(fmtMD(w90.diverges_after))}).</p>`
-      : `<p class="win-note">Judged over the <b>rolling 90-day window</b> (${esc(fmtMD(w90.start))} – ${esc(fmtMD(w90.end))} · <span class="num">n=${w90.n_days}</span>) — the guarantee's own claim window. All-time is context below.</p>`;
+      : `<p class="win-note">Judged over the <b>rolling 90-day window</b> (${esc(fmtMD(w90.start))} – ${esc(fmtMD(w90.end))} · <span class="num">n=${w90.n_days}</span>) — the same window WeatherFlow's guarantee uses. All-time is context below.</p>`;
   }
-  // 2026-12-07: one line with the claim deadline (milestones.claim_deadline, counted against
-  // today's Eastern date) so the verdict always says how long is left to act. Logic + wording
-  // live in claim_deadline.js (tested by tests/claim_deadline.test.mjs); no line if absent.
-  let claimNote = "";
-  // Never on the built-in sample data (a live countdown from made-up numbers would mislead),
-  // and never allowed to take the rest of the page down with it.
-  if (typeof ClaimDeadline !== "undefined" && !d.__sample) {
-    try {
-      const c = ClaimDeadline.line(d, ClaimDeadline.todayET());
-      if (c) claimNote = `<p class="win-note" id="claim-line" data-state="${c.state}">${c.html}</p>`;
-    } catch (e) { claimNote = ""; }
-  }
+  // 2026-12-31: the claim-deadline line is gone for good — Taylor is keeping the station
+  // (no sale, return or refund claim). Never add a claim/refund countdown back.
   el.innerHTML = `
     <div class="top">
       <span class="chip chip--${st.cls}"><span class="dot"></span>${st.label}</span>
-      <span class="eyebrow">Forecast guarantee · ${esc(d.location || "Statham, GA")}</span>
+      <span class="eyebrow">Forecast scoreboard · ${esc(d.location || "Statham, GA")}</span>
     </div>
     <p class="headline" id="verdict-h">${formatHeadline(v.headline)}</p>
     <div class="stats">${stats.join("")}</div>
-    ${claimNote}
     ${winNote}
     ${explain(`
       <p><b>The bottom line.</b> This whole experiment asks one thing: is your Tempest's forecast actually more accurate than the big public forecasts — <b>NWS, NBM, ECMWF, GFS</b> — for Statham? Each is graded against what your station actually measured.</p>
       <p>Two more rows ride along in the standings below, tagged <b>HOUSE</b>: <b>Dawg</b>, the AI meteorologist's own 5:35 AM call, and <b>Blend</b>, a dumb deterministic baseline (NWS temps, ECMWF-and-Tempest rain odds averaged) back-scored across every captured day. They're graded identically — but the verdict up top is deliberately still <b>Tempest vs the best <i>public</i> forecast</b>, because that's the claim under test and a row we wrote ourselves can't stand in for the competition.</p>
       <p>It currently reads <b>${esc(st.label)}</b> over <b>${v.n_days}</b> scored day${v.n_days === 1 ? "" : "s"}${v.best_public ? `, and <b>${esc(v.best_public)}</b> is the public forecast to beat` : ""}. It stays <span class="term">TOO EARLY</span> until about 30 days are scored (≈90 for a confident call). The <b>p-value</b> is the luck check — below 0.05 means a real difference, not random noise.</p>
-      ${w90 ? `<p>The verdict is judged over a <b>rolling 90-day window</b> because that's the window WeatherFlow's guarantee itself uses ("the 3-month period immediately preceding your request") — an old bad month can't haunt the claim forever, and one good morning can't carry it.</p>` : ""}`)}`;
+      ${w90 ? `<p>The verdict is judged over a <b>rolling 90-day window</b> because that's the window WeatherFlow's guarantee itself uses ("the 3-month period immediately preceding your request") — an old bad month can't haunt it forever, and one good morning can't carry it.</p>` : ""}`)}`;
 }
 function formatHeadline(h) {
   // bold any "NN%" and "N°F" figures for glanceability
@@ -1526,7 +1511,7 @@ function renderVerdictHistory(d) {
     ${strip}
     ${chart}
     ${explain(`
-      <p><b>Why keep a history?</b> A claim gets filed on a single day — and a verdict that flickers between TIED and BEHIND day-to-day is a warning not to trust any one morning of it. This strip logs the rolling-90 verdict every day the scorer runs, so a filing date can be chosen against <b>stability</b>, not one lucky reading.</p>
+      <p><b>Why keep a history?</b> A verdict that flickers between TIED and BEHIND day-to-day is a warning not to trust any one morning of it. This strip logs the rolling-90 verdict every day the scorer runs, so the read is judged on <b>stability</b>, not one lucky reading.</p>
       <p>Each tick is one day, colored by that day's verdict. The chart tracks the two MAE lines the verdict compares; a real change shows as a sustained separation, not a one-day wiggle.</p>`)}`;
   el.hidden = false;
 }
@@ -1578,67 +1563,6 @@ function renderNbmTwin(d) {
       <p><b>What this measures.</b> Correlation compares Tempest's and NBM's day-1 high-temp errors day by day: <b>1.00</b> would mean the two forecasts miss in perfect lockstep; near 0 would mean they miss independently. <b>Bias</b> is the average signed miss on highs — negative = forecasting cooler highs than the station measured.</p>
       <p><b>What to watch:</b> whether the two lines stay glued together or separate over time. If Tempest's bias line decouples from NBM's, that's the station's own data showing up in its forecast; while they move together, the two forecasts are rising and falling as one. No interpretation is added here — the lines speak for themselves.</p>`)}`;
   el.hidden = false;
-}
-
-/* ------------------------------------------------------------- 2 · CLOCK */
-function renderClock(d) {
-  const install = parseDate(d.install_date);
-  const m = d.milestones;
-  const now = parseDate(d.generated_at);
-  const stages = [
-    { name: "Install", date: install, key: "install" },
-    { name: "Scoring opens", date: parseDate(m.window_opens), key: "window_opens" },
-    { name: "5-month", date: parseDate(m.five_month), key: "five_month" },
-    { name: "Claim deadline", date: parseDate(m.claim_deadline), key: "claim_deadline" }
-  ];
-  const start = stages[0].date.getTime();
-  const end = stages[stages.length - 1].date.getTime();
-  const span = end - start;
-  const pct = (t) => Math.max(0, Math.min(100, ((t - start) / span) * 100));
-  const todayPct = pct(now.getTime());
-
-  const stageHTML = stages.map((s, i) => {
-    const p = pct(s.date.getTime());
-    const done = now.getTime() >= s.date.getTime();
-    const nextIdx = stages.findIndex(x => now.getTime() < x.date.getTime());
-    const isNext = i === nextIdx;
-    return `<span class="stage ${done ? "done" : ""} ${isNext ? "next" : ""}" style="left:${p}%"></span>`;
-  }).join("");
-
-  const labelHTML = stages.map((s, i) => {
-    const p = pct(s.date.getTime());
-    const edge = i === 0 ? "edge-l" : (i === stages.length - 1 ? "edge-r" : "");
-    return `<div class="mile ${edge}" style="left:${p}%">
-      <div class="name">${esc(s.name)}</div>
-      <div class="date">${fmtDate(s.date)}</div>
-    </div>`;
-  }).join("");
-
-  // days until next milestone + window status
-  const nextStage = stages.find(s => now.getTime() < s.date.getTime());
-  const daysTo = nextStage ? Math.round((nextStage.date.getTime() - now.getTime()) / 86400000) : 0;
-  const windowOpen = now.getTime() >= parseDate(m.window_opens).getTime();
-  const summary = nextStage
-    ? `Scoring window is <b>${windowOpen ? "open" : "not open yet"}</b>. Next: <b>${esc(nextStage.name)}</b> in <b class="num">${daysTo}</b> days.`
-    : `Guarantee window <b>complete</b>.`;
-
-  document.getElementById("clock").innerHTML = `
-    <div class="card-head">
-      <h2 id="clock-h">Guarantee clock</h2>
-      <span class="meta num">${Math.round(todayPct)}% elapsed</span>
-    </div>
-    <div class="track-wrap">
-      <div class="track">
-        <div class="fill" style="width:${todayPct}%"></div>
-        ${stageHTML}
-        <div class="today" style="left:${todayPct}%"></div>
-      </div>
-      <div class="labels">${labelHTML}</div>
-    </div>
-    <p class="summary">${summary}</p>
-    ${explain(`
-      <p><b>The schedule of the guarantee.</b> WeatherFlow's Better Forecast Guarantee is judged over a fixed window. <b>Install</b> is when your station went live; <b>Scoring opens</b> is when days start counting toward a claim; the <b>5-month</b> mark and <b>Claim deadline</b> are the checkpoints to decide and file.</p>
-      <p>The bar shows how far along that window we are and what's next — so you know whether it's still gathering data or time to act.</p>`)}`;
 }
 
 /* --------------------------------------------------------- 3 · STANDINGS */
@@ -2034,7 +1958,6 @@ function renderAll(d) {
   renderVerdict(d);
   renderWindows(d);        // v2 — cards hide themselves when the feed predates the windows block
   renderFullPicture(d);
-  renderClock(d);
   renderStandings(d);
   renderTrend(d);
   renderVerdictHistory(d);
@@ -2506,7 +2429,7 @@ function renderFlagLog(d) {
     </div>
     ${explain(`
       <p><b>The paper trail.</b> Every time a variable opened a watch or flag — or a divergence was looked at and ruled <i>weather, not fault</i> — it's logged here with the date, what happened, and what was done. "Active" means it's still open.</p>
-      <p>This is the credibility record: if you ever file a guarantee claim, it shows your station's data was monitored and behaving the whole time.</p>`)}`;
+      <p>This is the credibility record: it shows your station's data was monitored and behaving the whole time.</p>`)}`;
 }
 
 /* ----- scoreboard-annotation explainer ----- */
